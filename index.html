@@ -994,10 +994,10 @@ $('invHist').addEventListener('click',function(e){
   if(v){invShow(+v.dataset.invview);return}
   if(d){if(!twoTap(d,'j'+d.dataset.invdel))return;saveInvList(loadInv().filter(function(r){return String(r.id)!==d.dataset.invdel}));invHistRender();$('invView').hidden=true}
 });
-const PASS_HASH='0c289395aebbd697c7faf4deb4abb99960120d704793bfbaf4794a2762936fca';
+const PASS_HASH='NONE';
 async function shaHex(t){var b=new TextEncoder().encode(t),h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
 function gateInit(){
-  if(PASS_HASH==='PUT_HASH_HERE')return;
+  if(PASS_HASH==='NONE'||PASS_HASH==='PUT_HASH_HERE'){$('gate').hidden=true;return}
   var ok=false;try{ok=localStorage.getItem('rn_auth')===PASS_HASH}catch(e){}
   $('gate').hidden=ok;
 }
