@@ -476,7 +476,7 @@ body[data-tab="inv"]{--acc:#475569;--acc2:#475569;--ink-on:#fff}
   <datalist id="phList"></datalist>
   <select id="pickPh" hidden style="width:100%;margin-top:6px"><option value="">— اختار من الزيارات (أو اكتب اسم جديد فوق) —</option></select>
 </header>
-<nav class="tabs wrap"><button class="on" data-t="visit">📍 زيارات</button><button data-t="order">🛒 أوردر</button><button data-t="coll">💰 تحصيل</button><button data-t="inv">📦 جرد</button><button data-t="day">📊 تقفيل اليوم</button></nav>
+<nav class="tabs wrap"><button class="on" data-t="visit">📍 زيارات</button><button data-t="order">🛒 أوردر</button><button data-t="coll">💰 تحصيل</button><button data-t="inv">↩️ مرتجعات</button><button data-t="day">📊 تقفيل اليوم</button></nav>
 <main class="wrap" id="list" hidden><input class="name" id="oRep" placeholder="اسم المندوب *" autocomplete="off">
   <div class="inc-set" style="margin:8px 0"><div class="row2"><span>نسبة الانسنتيف</span><span><select id="ordMode" style="width:auto"><option value="all">نسبة واحدة للكل</option><option value="each">لكل منتج</option></select> <input id="ordPct" class="inp" type="number" min="0" step="0.5" inputmode="decimal" style="width:70px;margin:0">%</span></div></div>
 <input class="name" id="oBuyer" placeholder="اسم اللي عمل الأوردر (اختياري)" autocomplete="off">
@@ -517,9 +517,16 @@ body[data-tab="inv"]{--acc:#475569;--acc2:#475569;--ink-on:#fff}
   <label class="f" for="dFile">اسم ملف الـ PDF</label>
   <input class="inp" id="dFile" autocomplete="off">
   <div class="remn" id="dSum" style="font-size:15px"></div>
+  <div id="tgtBox"></div>
+  <details class="sec"><summary>🎯 الأهداف اليومية</summary>
+    <label class="f" for="tV">عدد الزيارات</label><input class="inp" id="tV" type="number" min="0" inputmode="numeric">
+    <label class="f" for="tO">عدد الأوردرات</label><input class="inp" id="tO" type="number" min="0" inputmode="numeric">
+    <label class="f" for="tC">قيمة التحصيل (ج)</label><input class="inp" id="tC" type="number" min="0" inputmode="decimal">
+  </details>
   <div id="undoBar" hidden style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--accent);margin:8px 0"><span id="undoTxt"></span><button id="undoBtn" class="mini">تراجع</button></div>
   <h3 class="f">🛒 الأوردرات</h3><div id="dOrders"></div>
   <h3 class="f">💰 التحصيل</h3><div id="dColl"></div>
+  <h3 class="f">↩️ المرتجعات</h3><div id="dRet"></div>
   <h3 class="f">📍 الزيارات</h3><div id="dVisits"></div>
   <div class="btns rcb" style="margin:16px 0 8px"><button class="main" id="dEndShare" style="flex:1 1 100%">إرسال PDF وإنهاء اليوم</button><button id="dPdf">مشاركة PDF التقفيل</button><button id="dDl">تحميل PDF</button></div><div class="btns rcb" style="margin:0 0 12px"><button id="dWa">نص واتساب</button><button id="dCp">نسخ نص</button></div><label class="f" for="xFile">اسم ملفات الـ Excel</label><input class="inp" id="xFile" autocomplete="off" style="margin-bottom:8px">
   <div class="sub" style="margin-top:4px">جوجل شيت المدير (الرابط والمفتاح من المدير)</div>
@@ -533,13 +540,18 @@ body[data-tab="inv"]{--acc:#475569;--acc2:#475569;--ink-on:#fff}
 </section>
 
 <section class="wrap" id="invv" hidden>
-  <h3 class="f">📦 جرد الصيدلية في تاريخ الزيارة</h3>
+  <h3 class="f">↩️ مرتجع منتجات من الصيدلية</h3>
   <input class="inp" id="invName" list="phList" placeholder="اسم الصيدلية *" autocomplete="off" style="margin-bottom:6px">
+  <label class="f" for="invDate">تاريخ المرتجع</label>
   <input class="inp" id="invDate" type="date" style="margin-bottom:8px">
-  <div class="sub" style="margin-bottom:6px">اكتب الكمية الموجودة عند الصيدلية لكل منتج. المنتج اللي تسيبه فاضي مش هيتسجل.</div>
+  <input class="inp" id="invRep" placeholder="اسم المندوب للمرتجع *" autocomplete="off" style="margin-bottom:8px">
+  <input class="inp" id="invReason" placeholder="سبب المرتجع (مثلاً: منتج مش شغال، منتهي الصلاحية)" autocomplete="off" style="margin-bottom:8px">
+  <div class="sub" style="margin-bottom:6px">اكتب الكمية اللي المندوب رجّعها لكل منتج. المنتج اللي تسيبه فاضي مش هيتسجل.</div>
   <div id="invItems"></div>
-  <button class="main" id="invSave" style="width:100%;margin:10px 0">حفظ الجرد</button>
-  <h3 class="f">الجرد المحفوظ</h3>
+  <div class="remn" id="invTot" style="margin:10px 4px">إجمالي المرتجع: 0 ج</div>
+  <button class="main" id="invSave" style="width:100%;margin:10px 0">تسجيل المرتجع</button>
+  <button class="reset" id="invNew" style="width:100%;margin:0 0 10px">تسجيل جديد (مرتجع جديد)</button>
+  <h3 class="f">المرتجعات المحفوظة</h3>
   <div class="allbox" id="invHist"></div>
   <div id="invView" class="rc" hidden style="margin-top:10px"></div>
 </section>
@@ -925,43 +937,57 @@ function sheetVisit(k,x){
   sheetQueue('الزيارات',['uid','التاريخ','الاسم','العنوان','التليفون','الموقع','المسؤول','المندوب'],
     [devId()+'-v-'+k+'-'+Date.now(),dmy(new Date()),x.name,x.addr||'',x.phone||'',x.lat!=null?(x.lat+','+x.lng):'',x.contact||'',repName()]);
 }
-function loadInv(){try{return JSON.parse(localStorage.getItem('rn_inv'))||[]}catch(e){return []}}
-function saveInvList(a){try{localStorage.setItem('rn_inv',JSON.stringify(a.slice(-500)))}catch(e){}}
+function loadInv(){try{var a=JSON.parse(localStorage.getItem('rn_returns'))||[];a.forEach(function(x){(x.lines||[]).forEach(function(l){if(l[2]==null){var it=items.filter(function(i){return i[0]===l[0]})[0];l[2]=it?l[1]*pp(it[2]):0}});if(x.total==null)x.total=(x.lines||[]).reduce(function(s,l){return s+(l[2]||0)},0)});return a}catch(e){return []}}
+function saveInvList(a){try{localStorage.setItem('rn_returns',JSON.stringify(a.slice(-500)))}catch(e){}}
+function invRowHTML(i,price,q,dv){return '<div class="hi invRow" data-i="'+i+'" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span style="flex:1 1 100%;font-weight:700">'+esc(items[i][0])+'</span><label class="sub" style="margin:0">الكمية <input class="inp" type="number" min="0" step="1" inputmode="numeric" data-q value="'+(q||'')+'" style="width:78px;margin:0"></label><label class="sub" style="margin:0">السعر (ج) <input class="inp" type="number" min="0" step="any" inputmode="decimal" data-p value="'+price+'" style="width:90px;margin:0"></label><label class="sub" style="margin:0">فاتورة <input class="inp" type="date" data-d value="'+(dv||'')+'" style="width:150px;margin:0"></label><button class="mini" data-addp>+ فاتورة أخرى</button></div>'}
+function invTotalNow(){
+  var t=0;document.querySelectorAll('.invRow').forEach(function(r){var q=parseInt(r.querySelector('[data-q]').value,10)||0,p=parseFloat(r.querySelector('[data-p]').value)||0;if(q>0)t+=q*p*100});
+  $('invTot').textContent='إجمالي المرتجع: '+n2(t/100)+' ج';return t;
+}
+$('invItems').addEventListener('input',invTotalNow);
+$('invItems').addEventListener('click',function(e){
+  var b=e.target.closest('[data-addp]');if(!b)return;
+  var row=b.closest('.invRow'),wrap=document.createElement('div');
+  wrap.innerHTML=invRowHTML(+row.dataset.i,row.querySelector('[data-p]').value,'',row.querySelector('[data-d]').value);
+  row.insertAdjacentElement('afterend',wrap.firstChild);invTotalNow();
+});
 function invRender(){
-  var h='';items.forEach(function(it,i){h+='<div class="hi" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>'+esc(it[0])+'</span><input class="inp" type="number" min="0" step="1" inputmode="numeric" data-inv="'+i+'" style="width:90px;margin:0"></div>'});
+  if(!$('invRep').value)$('invRep').value=repName();
+  var h='';items.forEach(function(it,i){h+=invRowHTML(i,n2(pp(it[2])/100),'','')});
   $('invItems').innerHTML=h;
   if(!$('invDate').value)$('invDate').value=new Date().toISOString().slice(0,10);
-  invHistRender();
+  invTotalNow();invHistRender();
 }
 function isoToDmy(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:dmy(new Date())}
 function invHistRender(){
   var name=$('invName').value.trim(),k=normName(name),list=loadInv().slice().reverse();
   if(k)list=list.filter(function(x){return normName(x.pharm)===k});
   var h='';list.forEach(function(x){
-    h+='<div class="hi" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+esc(x.pharm)+'</b><div class="sub">'+esc(x.date)+' · '+x.lines.length+' منتج'+(x.rep?' · '+esc(x.rep):'')+'</div></div><span><button class="mini" data-invview="'+x.id+'">عرض</button> <button class="mini" data-invdel="'+x.id+'">حذف</button></span></div>';
+    h+='<div class="hi" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>'+esc(x.pharm)+'</b><div class="sub">'+esc(x.date)+' · '+x.lines.length+' منتج · '+n2((x.total||0)/100)+' ج'+(x.inv?' · فاتورة '+esc(x.inv):'')+(x.reason?' · '+esc(x.reason):'')+(x.rep?' · '+esc(x.rep):'')+'</div></div><span><button class="mini" data-invview="'+x.id+'">عرض</button> <button class="mini" data-invdel="'+x.id+'">حذف</button></span></div>';
   });
-  $('invHist').innerHTML=h||'<div class="sub" style="padding:14px">لا يوجد جرد محفوظ</div>';
+  $('invHist').innerHTML=h||'<div class="sub" style="padding:14px">لا يوجد مرتجعات محفوظة</div>';
 }
 function invSave(){
   var name=$('invName').value.trim();
   if(!name){toast('اكتب اسم الصيدلية');$('invName').focus();return}
-  var rep=repName();if(!rep){toast('اكتب اسم المندوب الأول في تبويب أوردر');return}
-  var lines=[];document.querySelectorAll('[data-inv]').forEach(function(el){var v=el.value.trim();if(v!==''){lines.push([items[+el.dataset.inv][0],Math.max(0,parseInt(v,10)||0)])}});
-  if(!lines.length){toast('اكتب كمية منتج واحد على الأقل');return}
-  var rec={id:Date.now(),date:isoToDmy($('invDate').value),pharm:name,rep:rep,lines:lines};
+  var rep=$('invRep').value.trim();if(!rep){toast('اكتب اسم المندوب للمرتجع');$('invRep').focus();return}
+  var lines=[];document.querySelectorAll('.invRow').forEach(function(r){var q=parseInt(r.querySelector('[data-q]').value,10)||0,p=parseFloat(r.querySelector('[data-p]').value)||0;if(q>0)lines.push([items[+r.dataset.i][0],q,Math.round(q*p*100),r.querySelector('[data-d]').value?isoToDmy(r.querySelector('[data-d]').value):''])});
+  if(!lines.length){toast('اكتب كمية منتج مرتجع واحد على الأقل');return}
+  var rec={id:Date.now(),date:isoToDmy($('invDate').value),pharm:name,rep:rep,reason:$('invReason').value.trim(),inv:(lines[0]&&lines[0][3])||'',lines:lines,total:lines.reduce(function(a,l){return a+(l[2]||0)},0)};
   var a=loadInv();a.push(rec);saveInvList(a);
-  lines.forEach(function(l){sheetQueue('الجرد',['uid','التاريخ','الصيدلية','المندوب','المنتج','الكمية'],[devId()+'-j-'+rec.id+'-'+l[0],rec.date,name,rep,l[0],l[1]])});
+  lines.forEach(function(l){sheetQueue('المرتجعات',['uid','التاريخ','الصيدلية','المندوب','المنتج','الكمية','السبب','القيمة (ج)','تاريخ الفاتورة'],[devId()+'-j-'+rec.id+'-'+l[0],rec.date,name,rep,l[0],l[1],rec.reason,n2((l[2]||0)/100),rec.inv||''])});
   rememberPharm(name);
-  document.querySelectorAll('[data-inv]').forEach(function(el){el.value=''});
-  invHistRender();toast('اتحفظ الجرد');
+  
+  invHistRender();toast('اتحفظ المرتجع');
 }
 function invShow(id){
   var x=loadInv().filter(function(r){return r.id===id})[0];if(!x)return;
-  var h='<div class="rch"><h2>جرد '+esc(x.pharm)+'</h2><div class="no">'+esc(x.date)+(x.rep?' · '+esc(x.rep):'')+'</div></div>';
-  x.lines.forEach(function(l){h+='<div class="r"><span>'+esc(l[0])+'</span><b>'+l[1]+'</b></div>'});
-  var v=$('invView');v.innerHTML=h;v.hidden=false;v.scrollIntoView({behavior:'smooth',block:'start'});
+  var h='<div class="rch"><h2>مرتجع '+esc(x.pharm)+'</h2><div class="no">'+esc(x.date)+(x.inv?' · فاتورة '+esc(x.inv):'')+(x.rep?' · '+esc(x.rep):'')+(x.reason?' · '+esc(x.reason):'')+'</div></div>';
+  x.lines.forEach(function(l){h+='<div class="r"><span>'+esc(l[0])+(l[3]?' · فاتورة '+esc(l[3]):'')+'</span><b>'+l[1]+' · '+n2((l[2]||0)/100)+' ج</b></div>'});
+  h+='<div class="r big"><span>إجمالي المرتجع</span><b>'+n2((x.total||0)/100)+' ج</b></div>';var v=$('invView');v.innerHTML=h;v.hidden=false;v.scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('invSave').onclick=invSave;
+$('invNew').onclick=function(){$('invName').value='';$('invReason').value='';invRender();$('invName').focus()};
 $('invName').addEventListener('input',invHistRender);
 $('invHist').addEventListener('click',function(e){
   var v=e.target.closest('[data-invview]'),d=e.target.closest('[data-invdel]');
@@ -986,7 +1012,31 @@ $('gateBtn').onclick=gateSubmit;
 $('gatePass').addEventListener('keydown',function(e){if(e.key==='Enter')gateSubmit()});
 $('logout').onclick=function(){try{localStorage.removeItem('rn_auth')}catch(e){}location.reload()};
 gateInit();
-function hasAny(){var D=todayData();return D.o.length||D.c.length||visRows().length}
+function loadTgt(){try{return JSON.parse(localStorage.getItem('rn_targets'))||{}}catch(e){return {}}}
+function tgtBar(label,cur,goal,unit){
+  if(!goal)return '';
+  var pct=Math.min(100,Math.round(cur/goal*100));
+  var col=pct>=100?'#1E8449':pct>=50?'#0E7C66':'#9A6212';
+  return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+label+'</span><b>'+n2(cur)+' / '+goal+' '+unit+' ('+pct+'%)</b></div>'+
+    '<div style="height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px"><div style="height:100%;width:'+pct+'%;background:'+col+'"></div></div></div>';
+}
+function tgtRender(){
+  var t=loadTgt(),D=todayData(),VR=visRows(),ct=0;D.c.forEach(function(x){ct+=x.paid});
+  var h=tgtBar('الزيارات',VR.length,t.v,'زيارة')+tgtBar('الأوردرات',D.o.length,t.o,'أوردر')+tgtBar('التحصيل',ct,t.c,'ج');
+  $('tgtBox').innerHTML=h?'<h3 class="f">🎯 تقدم الهدف اليوم</h3>'+h:'';
+  $('tV').value=t.v||'';$('tO').value=t.o||'';$('tC').value=t.c||'';
+}
+['tV','tO','tC'].forEach(function(id){
+  $(id).addEventListener('change',function(){
+    var t=loadTgt(),k={tV:'v',tO:'o',tC:'c'}[id],v=parseFloat(this.value);
+    if(isFinite(v)&&v>0)t[k]=v;else delete t[k];
+    try{localStorage.setItem('rn_targets',JSON.stringify(t))}catch(e){}
+    tgtRender();
+  });
+});
+function retToday(){var d=dmy(new Date());return loadInv().filter(function(x){return x.date===d})}
+function retTotal(){return retToday().reduce(function(a,x){return a+(x.total||0)},0)}
+function hasAny(){var D=todayData();return D.o.length||D.c.length||visRows().length||retToday().length}
 
 
 function dayText(){
@@ -999,6 +1049,7 @@ function dayText(){
   L.push('',S,'💵 *التحصيل ('+D.c.length+')*');
   D.c.forEach(function(x,i){L.push('',(i+1)+'. 🏥 *'+x.cust+'*'+(x.payer?' (الدافع: '+x.payer+')':''));L.push('   📄 فاتورة '+x.inv+' – '+x.m);(x.prods||[]).forEach(function(p){L.push('   • '+p[0]+' × '+p[1])});L.push('   ✅ المحصّل: '+n2(x.paid)+(x.rem>0?' | ⏳ متبقي '+n2(x.rem):'')+' ج');ct+=x.paid});
   if(!D.c.length)L.push('— لا يوجد');
+  var RT=retToday();L.push('',S,'↩️ *المرتجعات ('+RT.length+')*');RT.forEach(function(x){L.push('- '+x.pharm+(x.reason?' ('+x.reason+')':'')+' : '+n2((x.total||0)/100)+' ج');(x.lines||[]).forEach(function(l){L.push('   • '+l[0]+' × '+l[1])})});if(!RT.length)L.push('— لا يوجد');
   var VR=visRows();L.push('',S,'🚶 *الزيارات ('+VR.length+')*');VR.forEach(function(v,i){L.push((i+1)+'. '+v.name+' – '+visInfo(v).t)});if(!VR.length)L.push('— لا يوجد');
   L.push('',S,'📌 *الملخص*','إجمالي الأوردرات: '+fmt(ot)+' ج','الانسنتيف على الأوردرات: '+fmt(oi)+' ج','إجمالي التحصيل: '+n2(ct)+' ج','الانسنتيف الكلي: '+incText(D),S);
   return L.join('\n');
@@ -1025,9 +1076,12 @@ function dayRender(){
   $('dOrders').innerHTML=h||'<div class="sub">لا يوجد أوردرات محفوظة</div>';
   h='';D.c.forEach(function(x){ct+=x.paid;h+='<div class="hi"><span>'+esc(x.cust)+' · '+esc(x.no)+'</span><span><b>'+n2(x.paid)+' ج</b> <button class="mini ced" data-cedit="'+esc(x.no)+'">تعديل</button> <button class="del" data-no="'+esc(x.no)+'">حذف</button></span></div>'});
   $('dColl').innerHTML=h||'<div class="sub">لا يوجد إيصالات</div>';
+  var RT=retToday();h='';RT.forEach(function(x){h+='<div class="hi"><span>'+esc(x.pharm)+(x.inv?' · فاتورة '+esc(x.inv):'')+(x.reason?' · '+esc(x.reason):'')+' · '+(x.lines||[]).length+' منتج</span><b>'+n2((x.total||0)/100)+' ج</b></div>'});
+  $('dRet').innerHTML=h||'<div class="sub">لا يوجد مرتجعات النهارده</div>';
   var VR=visRows(),vh='';VR.forEach(function(v){var P=phFor(v.name);vh+='<div class="hi" style="display:block;padding:10px 0;border-bottom:1px solid var(--line,#24382d)"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(v.name)+'</b><b style="color:'+visInfo(v).col+';white-space:nowrap">'+visInfo(v).t+'</b></div>'+((P&&(P.phone||P.addr||P.lat!=null))?'<div class="sub">'+(P.phone?'📞 '+esc(P.phone)+'  ':'')+(P.addr?'📍 '+esc(P.addr)+'  ':'')+(P.lat!=null?'<a href="https://maps.google.com/?q='+P.lat+','+P.lng+'" target="_blank">فتح الموقع</a>':'')+'</div>':'')+'<div class="btns" style="margin-top:6px"><button class="mini" data-go="order" data-n="'+esc(v.name)+'">أوردر</button><button class="mini" data-go="coll" data-n="'+esc(v.name)+'">تحصيل</button><button class="mini" data-ph="'+esc(normName(v.name))+'">تعديل</button><button class="mini" data-vdel="'+esc(v.name)+'">حذف</button></div></div>'});
   $('dVisits').innerHTML=vh||'<div class="sub">لا يوجد زيارات</div>';
-  $('dSum').innerHTML='أوردرات اليوم: <b>'+D.o.length+'</b> ('+fmt(ot)+' ج)<br>تحصيل اليوم: <b>'+D.c.length+'</b> ('+n2(ct)+' ج)<br>الانسنتيف الكلي: <b>'+incText(D)+'</b>';
+  $('dSum').innerHTML='أوردرات اليوم: <b>'+D.o.length+'</b> ('+fmt(ot)+' ج)<br>تحصيل اليوم: <b>'+D.c.length+'</b> ('+n2(ct)+' ج)<br>الانسنتيف الكلي: <b>'+incText(D)+'</b><br>المرتجعات: <b>'+n2(retTotal()/100)+' ج</b>';
+  tgtRender();
 }
 var undoFn=null,undoT=null;
 var editOrdId=null;
@@ -1099,7 +1153,7 @@ $('dColl').addEventListener('click',function(e){
   histRender();dayRender();
 });
 $('dVis').addEventListener('input',function(){try{localStorage.setItem('rn_visits',$('dVis').value)}catch(e){}visRender()});
-var BK_KEYS=['rn_arch','rn_receipts','rn_orders','rn_visits','rn_rep','rn_pharms','rn_bal','rn_incRates','rn_incPct','rn_mode_o','rn_mode_c','rn_pct_o','rn_pct_c','rn_ph','rn_acc'];
+var BK_KEYS=['rn_arch','rn_receipts','rn_orders','rn_visits','rn_rep','rn_pharms','rn_bal','rn_incRates','rn_incPct','rn_mode_o','rn_mode_c','rn_pct_o','rn_pct_c','rn_ph','rn_acc','rn_targets'];
 $('wipe').onclick=function(){
   if(!twoTap(this,'wipe'))return;
   ['rn_arch','rn_receipts','rn_orders','rn_visits','rn_rep','rn_pharms','rn_bal','rn_incRates','rn_incPct','rn_mode_o','rn_mode_c','rn_pct_o','rn_pct_c','rn_ph'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
@@ -1138,6 +1192,7 @@ $('csvDet').onclick=function(){
   var D=todayData(),rep=repName(),out=[['النوع','الصيدلية','المنتج','الكمية','المبلغ (ج)','المندوب','الحالة']];
   D.o.forEach(function(x){x.items.forEach(function(p){out.push(['أوردر',x.pharm,p[0],p[1],n2(p[2]/100),rep,x.conf?'مؤكد من العميل':''])})});
   D.c.forEach(function(x){out.push(['تحصيل (إجمالي)',x.cust,'',x.prods?x.prods.length:'',n2(x.paid),rep,x.no]);(x.prods||[]).forEach(function(p){out.push(['تحصيل',x.cust,p[0],p[1],n2(p[2]/100),rep,x.no])})});
+  retToday().forEach(function(x){(x.lines||[]).forEach(function(l){out.push(['مرتجع',x.pharm,l[0],l[1],n2((l[2]||0)/100),rep,(x.reason||'')+(x.inv?' · فاتورة '+x.inv:'')])})});
   visRows().forEach(function(v){out.push(['زيارة',v.name,'','','',rep,visInfo(v).t])});
   if(out.length===1){toast('مفيش بيانات النهارده');return}
   shareOrDl(csvBlob(out),xName()+' - تفاصيل.csv','تفاصيل اليوم');
@@ -1197,6 +1252,9 @@ function dayPages(D,rep){
   if(!VR.length){T('لا يوجد',R,y+14,22,'500',MU,'right');y+=40}
   VR.forEach(function(v,i){need(40);B(P,y,W-2*P,36,i%2?'#fff':'#f5faf7');T(v.name,R-12,y+18,21,'700',INK,'right',480);T(visInfo(v).t,P+12,y+18,21,'700',visInfo(v).col,'left');y+=36});
   y+=14;
+  var RT=retToday();sec('المرتجعات ('+RT.length+')');
+  if(!RT.length){T('لا يوجد',R,y+14,22,'500',MU,'right');y+=40}
+  RT.forEach(function(x){head(x.pharm,x.date+(x.inv?' · فاتورة '+x.inv:'')+(x.reason?' · '+x.reason:''),n2((x.total||0)/100)+' ج');(x.lines||[]).forEach(function(l,i){row(l[0],l[1],'',n2((l[2]||0)/100),i)});y+=14});
   sec('إجمالي المنتجات');cols('المنتج','أوردرات','تحصيل','');
   var k=0;items.forEach(function(it){var a=agg[it[0]];if(a)row(it[0],a[0],a[1],'',k++)});
   pages.forEach(function(c,i){x=c.getContext('2d');x.direction='rtl';x.textBaseline='middle';T('صفحة '+(i+1)+' من '+pages.length,W/2,H-30,18,'500',MU,'center');B(0,H-8,W,8,G)});
